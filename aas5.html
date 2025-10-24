@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Handling Example 2</title>
+</head>
+<body>
+  <h2>JavaScript Event Example</h2>
+
+  <form id="userForm">
+    <label for="userInput">Enter message:</label>
+    <input type="text" id="userInput" placeholder="Type here...">
+    <p id="displayText"></p>
+    <input type="submit" value="Submit Form">
+  </form>
+
+  <button id="btnClick">Press Me</button>
+
+  <script>
+    // Show input value when typing
+    const userInput = document.getElementById("userInput");
+    const displayText = document.getElementById("displayText");
+
+    userInput.oninput = function() {
+      displayText.textContent = "Current input: " + userInput.value;
+    };
+
+    // Handle form submit event
+    const userForm = document.getElementById("userForm");
+    userForm.onsubmit = function(event) {
+      event.preventDefault(); // stop page reload
+      alert("Form submitted! You entered: " + userInput.value);
+    };
+
+    // Add button click event
+    const btnClick = document.getElementById("btnClick");
+    btnClick.addEventListener("click", function() {
+      alert("Button has been clicked!");
+    });
+  </script>
+</body>
+</html>
